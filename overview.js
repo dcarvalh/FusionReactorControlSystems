@@ -116,11 +116,11 @@ function start() {
     return group;
   }
 
-  // Central solenoid: the stacked column, plus the coils above and below.
+  // Central solenoid: one long coil on the central column, plus three pairs above and below.
   addPart("cs", [
-    ringFromRect(40, 150, 18, 76), ringFromRect(40, 234, 18, 76), ringFromRect(40, 318, 18, 84),
-    ringFromRect(40, 410, 18, 76), ringFromRect(40, 494, 18, 76),
-    ringFromRect(64, 64, 24, 16), ringFromRect(100, 52, 24, 16), ringFromRect(64, 640, 24, 16), ringFromRect(100, 652, 24, 16)
+    ringFromRect(68, 118, 18, 484),
+    ringFromRect(65, 78, 24, 30), ringFromRect(152, 66, 16, 22), ringFromRect(316, 56, 16, 22),
+    ringFromRect(65, 612, 24, 30), ringFromRect(152, 632, 16, 22), ringFromRect(316, 642, 16, 22)
   ], {});
 
   // Shaping coils: inboard and outboard stacks of 8 rings, plus the fast in-vessel coils.
@@ -143,9 +143,9 @@ function start() {
     scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(outline), new THREE.LineBasicMaterial({ color: colors.faint })));
   });
 
-  // Toroidal field coils: loops around the vessel, spaced round the machine,
+  // Toroidal field coils: loops around the vessel and all the other coils, spaced round the machine,
   // leaving out the removed quarter.
-  var tfPath = roundedRect(88, 96, 296, 528, 36);
+  var tfPath = roundedRect(46, 36, 338, 648, 36);
   var tfGeometries = [];
   var TF_COUNT = 16;
   for (var k = 0; k < TF_COUNT; k++) {
@@ -172,15 +172,18 @@ function start() {
   // A field line: travel round the doughnut while circling the plasma cross-section.
   function fieldLine(boundary) {
     var points = [];
-    var turns = 2.5;
+    var turns = 0.75 / 4; // three quarters of a toroidal turn at a safety factor of 4 (TCV edge: 3.5 to 4.5)
     var steps = 600;
     var n = boundary.length;
     var c = boundary.reduce(function (acc, p) { return [acc[0] + p[0] / n, acc[1] + p[1] / n]; }, [0, 0]);
     for (var s = 0; s <= steps; s++) {
       var f = s / steps;
       var phi = CUT_START + f * CUT_LENGTH;
-      var index = Math.floor(f * turns * n) % n;
-      var p = boundary[index];
+      var at = f * turns * n;
+      var index = Math.floor(at);
+      var a = boundary[index % n];
+      var b = boundary[(index + 1) % n];
+      var p = [a[0] + (at - index) * (b[0] - a[0]), a[1] + (at - index) * (b[1] - a[1])];
       var rz = toRZ([c[0] + 1.04 * (p[0] - c[0]), c[1] + 1.04 * (p[1] - c[1])]);
       points.push(new THREE.Vector3(rz.x * Math.sin(phi), rz.y, rz.x * Math.cos(phi)));
     }
@@ -203,7 +206,7 @@ function start() {
 
   // The slice plane: where the cross-section below is taken.
   var slice = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.1, 6.0),
+    new THREE.PlaneGeometry(4.1, 7.0),
     new THREE.MeshBasicMaterial({ color: colors.select, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false })
   );
   slice.position.set(2.05, 0, 0);
@@ -214,7 +217,7 @@ function start() {
 
   // Machine axis
   scene.add(new THREE.Line(
-    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -3.3, 0), new THREE.Vector3(0, 3.3, 0)]),
+    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -3.6, 0), new THREE.Vector3(0, 3.6, 0)]),
     new THREE.LineDashedMaterial({ color: colors.faint, dashSize: 0.12, gapSize: 0.1 })
   ).computeLineDistances());
 
@@ -254,7 +257,7 @@ function start() {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     // Keep the whole machine in view on narrow frames.
-    camera.fov = camera.aspect < 1.4 ? 36 : 26;
+    camera.fov = camera.aspect < 1.4 ? 40 : 30;
     camera.updateProjectionMatrix();
     render();
   }

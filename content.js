@@ -118,6 +118,7 @@ window.CONTENT = {
     ippTokamak: { title: "Max Planck Institute for Plasma Physics: Tokamak", url: "https://www.ipp.mpg.de/14869/tokamak" },
     ravensbergen2021: { title: "Ravensbergen et al., Real-time feedback control of the impurity emission front in tokamak divertor plasmas, Nature Communications (2021)", url: "https://www.nature.com/articles/s41467-021-21268-3" },
     degrave2022: { title: "Degrave et al., Magnetic control of tokamak plasmas through deep reinforcement learning, Nature 602 (2022)", url: "https://www.nature.com/articles/s41586-021-04301-9" },
+    moret1996: { title: "Moret et al., Magnetic measurements on the TCV tokamak, CRPP report LRP 521/95 (1996)", url: "https://inis.iaea.org/records/fza6g-awz50/files/28024313.pdf" },
     hofmann1997: { title: "Hofmann et al., Feedback stabilization of axisymmetric modes in the TCV tokamak using active coils inside and outside the vacuum vessel (1997)", url: "https://www.osti.gov/etdeweb/biblio/587784" },
     dutch1995: { title: "Dutch et al., Comparison of experimental and theoretical growth rates of the vertical instability in TCV (1995)", url: "https://www.osti.gov/etdeweb/biblio/176266" },
     coda2010: { title: "Coda, Progress and scientific results in the TCV tokamak (2010)", url: "https://www.osti.gov/etdeweb/biblio/21562879" },
@@ -153,7 +154,7 @@ window.CONTENT = {
         "shape, current and heating are what the control system steers.",
       tech: [
         "Microwave heating (ECRH) from gyrotrons, which can also drive current (ECCD)",
-        "TCV: 4.5 MW of ECRH with 7 launchers steerable in real time (2010)",
+        "TCV: up to 7 launchers steerable in real time",
         "Neutral beam heating (NBI): the first TCV beam gives up to 1.3 MW",
         "Gas valves for fuelling"
       ],
@@ -197,9 +198,10 @@ window.CONTENT = {
         "Make the strong main field that runs the long way round the doughnut: about 1.5 T " +
         "on TCV. Charged particles spiral along the field lines.",
       tech: [
-        "16 water-cooled copper coils, not superconducting"
+        "16 water-cooled copper coils, not superconducting",
+        "Horizontal support bars at top and bottom tie the 16 coils together"
       ],
-      sources: ["theiler2026", "epflCourse2024"]
+      sources: ["theiler2026", "moret1996", "epflCourse2024"]
     },
     {
       id: "pf",
@@ -217,8 +219,8 @@ window.CONTENT = {
       },
       does:
         "Set the plasma's position and shape. TCV's 16 independently powered shaping " +
-        "coils, plus the ohmic coils and one internal fast coil for vertical control, " +
-        "give 19 control coils in all.",
+        "coils, plus the ohmic coils and one internal fast coil for vertical control " +
+        "(with parts in the top and bottom corners of the vessel), give 19 control coils in all.",
       tech: [
         "16 shaping coils, each with its own power supply",
         "Thyristor power supplies, driven by voltage references",
@@ -247,7 +249,7 @@ window.CONTENT = {
           { label: "Plasma" }
         ]
       },
-      sources: ["tcvWiki", "degrave2022", "tracey2023", "hofmann1997", "dutch1995", "porcelli2023"]
+      sources: ["tcvWiki", "moret1996", "degrave2022", "tracey2023", "hofmann1997", "dutch1995", "porcelli2023"]
     },
     {
       id: "cs",
@@ -259,14 +261,14 @@ window.CONTENT = {
         does:
           "A transformer in the middle. Changing its current makes a current flow in the " +
           "plasma, which heats it and helps hold it together.",
-        tech: ["A stack of coils around the machine's axis", "The plasma acts as the transformer's second winding"],
+        tech: ["Coils around the machine's axis", "The plasma acts as the transformer's second winding"],
         control: "The plasma current follows a planned ramp up, hold and ramp down, with feedback keeping it on track."
       },
       does:
         "Drives the plasma current. Ramping the current in the central coils induces a " +
         "voltage around the doughnut, which pushes up to 1 MA through the plasma on TCV.",
       tech: [
-        "Ohmic coils on the central column",
+        "An ohmic coil on the central column, plus coils above and below",
         "The plasma acts as the transformer's single-turn secondary",
         "Coil currents measured in real time"
       ],
@@ -290,7 +292,7 @@ window.CONTENT = {
         ],
         loopRate: "measured plasma current"
       },
-      sources: ["epflHistory", "theiler2026", "degrave2022", "ippTokamak"]
+      sources: ["epflHistory", "moret1996", "theiler2026", "degrave2022", "ippTokamak"]
     }
   ],
 
