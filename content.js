@@ -64,8 +64,7 @@ window.CONTENT = {
     why: {
       title: "Why I built this",
       intro:
-        "I come from control software: CERN and pharma manufacturing. I built this page to map " +
-        "how a tokamak's parts are controlled, tested and monitored."
+        "I wanted to learn how nuclear fusion reactors really work."
     }
   },
 
@@ -99,14 +98,110 @@ window.CONTENT = {
   ],
   comingSoon: "Coming soon",
 
-  // "Why I built this" tab: the text is views.why.intro; these are the contact links below it.
+  // "Why I built this" tab.
   why: {
-    links: [
-      { label: "Website", url: "https://davidcarvalho.work" },
-      { label: "GitHub", url: "https://github.com/dcarvalh" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/dcarvalh/" },
-      { label: "Email", url: "mailto:david.belo.carvalho@gmail.com" }
-    ]
+    motivation: {
+      title: "Why this page exists",
+      points: [
+        "Curiosity: I wanted to learn about nuclear fusion reactors. Science and " +
+          "technology excite me, and fusion is one I wanted to understand properly.",
+        "Understanding: I built the 3D cutaway and the cross-section from an " +
+          "infographic of EPFL's TCV, to understand all the parts of the machine, then " +
+          "corrected them against published papers.",
+        "Motivation: I come from control software, so I wanted to map how a tokamak's " +
+          "parts are controlled, tested and monitored."
+      ]
+    },
+    showcase: {
+      title: "What this page demonstrates",
+      items: [
+        {
+          heading: "Fast learner.",
+          text:
+            "My knowledge of nuclear fusion reactors was quite limited. Building this " +
+            "page was my way of learning how these machines work."
+        },
+        {
+          heading: "Control systems approach.",
+          text:
+            "I looked at the machine the way I look at any control system: sensors, " +
+            "estimation, controller, actuator, testing, monitoring. The same pattern as my " +
+            "SCADA and hardware-in-the-loop work at CERN."
+        },
+        {
+          heading: "Complex systems, explained simply.",
+          text:
+            "Written for an engineer outside fusion: the 3D view, the cross-section and " +
+            "the shape picker do most of the explaining."
+        },
+        {
+          heading: "Hands-on builder.",
+          text:
+            "A 3D cutaway, an interactive cross-section, drawn plasma shapes that morph: " +
+            "plain HTML, CSS and JavaScript (three.js for the 3D), tested and deployed " +
+            "like a small product."
+        },
+        {
+          heading: "Accuracy first.",
+          text:
+            "Every number has a source, and every paper used is referenced. What I could " +
+            "not check against a source, I left out or kept general: when unsure, I said less."
+        }
+      ]
+    },
+    // From David's CV (Sep 2026) and cover letter. Every line names a real
+    // system, tool or deliverable.
+    fit: {
+      title: "Experience beyond this page",
+      intro: "My experience, from supervision down to real-time control hardware.",
+      columns: { layer: "Layer", done: "What I've done", status: "Status" },
+      statusLabels: {
+        shipped: "Shipped in production",
+        adjacent: "Adjacent",
+        learning: "Learning now",
+        personal: "Personal project"
+      },
+      rows: [
+        {
+          layer: "Supervisory & SCADA",
+          speed: "seconds",
+          done: ["WinCC OA and CTRL++ at CERN; C# and SQL and zenon at SKAN"],
+          status: "shipped"
+        },
+        {
+          layer: "Distributed control & integration",
+          speed: "ms",
+          done: ["CERN power converter plants: tens of Siemens PLCs, thousands of IO points; IEC-104, MODBUS, PROFINET, PROFIBUS, OPC-UA"],
+          status: "shipped"
+        },
+        {
+          layer: "Testing & hardware-in-the-loop",
+          done: ["Led CERN's Python CI/CD framework for HIL and functional tests (pytest, GitLab CI)"],
+          status: "shipped"
+        },
+        {
+          layer: "Validation & commissioning",
+          done: ["GMP test plans and on-site acceptance at SKAN; SCADA testing through CERN's Long Shutdown 2"],
+          status: "shipped"
+        },
+        {
+          layer: "Operations & support",
+          done: ["24/7 standby at CERN; coordinated a five-person support team"],
+          status: "shipped"
+        },
+        {
+          layer: "Real-time control hardware",
+          done: ["Supported real-time control hardware by integrating PLCs and custom current-regulation hardware into the SCADA"],
+          status: "shipped"
+        }
+      ],
+      links: [
+        { label: "Website", url: "https://davidcarvalho.work" },
+        { label: "GitHub", url: "https://github.com/dcarvalh" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/dcarvalh/" },
+        { label: "Email", url: "mailto:david.belo.carvalho@gmail.com" }
+      ]
+    }
   },
 
   // All sources, referenced by key from parts and shapes. Every number must come from one of these.

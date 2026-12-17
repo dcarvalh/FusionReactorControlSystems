@@ -141,7 +141,33 @@ function renderMachines() {
 // ---------- Why I built this ----------
 
 function renderWhy() {
-  document.getElementById("why-body").appendChild(renderLinks(window.CONTENT.why.links));
+  var why = window.CONTENT.why;
+  var body = document.getElementById("why-body");
+
+  var motivation = el("section", "why-block");
+  motivation.appendChild(el("h2", "", why.motivation.title));
+  var points = el("ul", "why-list");
+  why.motivation.points.forEach(function (text) {
+    points.appendChild(el("li", "", text));
+  });
+  motivation.appendChild(points);
+
+  var showcase = el("section", "why-block");
+  showcase.appendChild(el("h2", "", why.showcase.title));
+  var list = el("ul", "why-list");
+  why.showcase.items.forEach(function (item) {
+    var row = el("li", "");
+    row.appendChild(el("strong", "", item.heading));
+    row.appendChild(document.createTextNode(" "));
+    row.appendChild(el("span", "muted", item.text));
+    list.appendChild(row);
+  });
+  showcase.appendChild(list);
+  body.appendChild(showcase);
+
+  body.appendChild(renderFit(why.fit));
+  body.appendChild(motivation);
+  body.appendChild(renderLinks(why.fit.links));
 }
 
 // Contact links (website, GitHub, LinkedIn, email), shown at the bottom of the tab.
@@ -164,6 +190,54 @@ function renderLinks(items) {
     links.appendChild(li);
   });
   return links;
+}
+
+// "Where I fit": experience rows (layer, what I've done, status). Laid out as a table on wide screens.
+function renderFit(fit) {
+  var section = el("section", "why-block why-fit");
+  section.appendChild(el("h2", "", fit.title));
+  section.appendChild(el("p", "why-paragraph muted", fit.intro));
+
+  var table = el("div", "fit-table");
+  table.setAttribute("role", "table");
+  var head = el("div", "fit-row fit-head");
+  head.setAttribute("role", "row");
+  ["layer", "done", "status"].forEach(function (key) {
+    head.appendChild(el("div", "fit-cell", fit.columns[key])).setAttribute("role", "columnheader");
+  });
+  table.appendChild(head);
+
+  fit.rows.forEach(function (row) {
+    var line = el("div", "fit-row");
+    line.setAttribute("role", "row");
+
+    var layer = el("div", "fit-cell fit-layer");
+    layer.appendChild(el("span", "", row.layer));
+    if (row.speed) layer.appendChild(el("span", "fit-speed", row.speed));
+
+    // One item reads as a line of text; several as a list.
+    var done;
+    if (row.done.length === 1) {
+      done = el("p", "fit-cell fit-done fit-single", row.done[0]);
+    } else {
+      done = el("ul", "fit-cell fit-done");
+      row.done.forEach(function (item) {
+        done.appendChild(el("li", "", item));
+      });
+    }
+
+    var status = el("div", "fit-cell");
+    status.appendChild(el("span", "status-chip status-" + row.status, fit.statusLabels[row.status]));
+
+    [layer, done, status].forEach(function (cell) {
+      cell.setAttribute("role", "cell");
+      line.appendChild(cell);
+    });
+    table.appendChild(line);
+  });
+  section.appendChild(table);
+
+  return section;
 }
 
 // ---------- Tokamak: cross-section, parts list, info panel ----------
